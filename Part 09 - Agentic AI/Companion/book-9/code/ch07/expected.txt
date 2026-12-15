@@ -1,0 +1,3 @@
+INR per million total 100.00
+INR per million out 600.00
+INR per card 0.048

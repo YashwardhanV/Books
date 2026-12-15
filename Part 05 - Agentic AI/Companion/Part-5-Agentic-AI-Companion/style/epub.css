@@ -1,0 +1,34 @@
+@page {margin: 5%;}
+body {font-family:serif; line-height:1.48; margin:0 4%; padding:0; widows:2; orphans:2;}
+h1,h2,h3,h4,nav,.kicker,.listing,.subtitle,.date{font-family:sans-serif; text-align:left; hyphens:none; page-break-after:avoid; break-after:avoid;}
+h1 {font-size:1.92em;line-height:1.13;letter-spacing:-.025em;margin:.6em 0 .85em;padding-bottom:.46em;border-bottom:.07em solid currentColor;}
+h2 {font-size:1.32em;line-height:1.23;margin:1.7em 0 .6em;}
+h3 {font-size:1.08em;line-height:1.32;margin:1.45em 0 .45em;}
+p {margin:0 0 .78em;text-indent:0;}
+blockquote {margin:1em 0;padding:.25em 0 .05em .9em;border-left:.2em solid currentColor;font-size:.95em;}
+ul,ol {padding-left:1.32em;}
+li {margin:.34em 0;}
+code,pre {font-family:monospace; hyphens:none; -webkit-hyphens:none; overflow-wrap:anywhere;word-wrap:break-word;}
+code {font-size:.88em;}
+pre {white-space:pre-wrap;word-break:normal;font-size:.78em;line-height:1.35;border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:.7em 0;margin:.35em 0 1em;text-align:left;}
+pre code {font-size:1em;white-space:pre-wrap;}
+table {width:100%;border-collapse:collapse;table-layout:fixed;page-break-inside:avoid;margin:1em 0;font-size:.86em;text-align:left;line-height:1.32;font-family:sans-serif;}
+th,td {vertical-align:top;padding:.45em .3em;border-bottom:1px solid currentColor;overflow-wrap:anywhere;word-wrap:break-word;}
+th {border-top:.12em solid currentColor;}
+tr {page-break-inside:avoid;}
+.kicker {font-size:.75em;letter-spacing:.15em;font-weight:bold;margin:1em 0 .5em;}
+.listing {font-size:.85em;letter-spacing:.03em;font-weight:bold;margin:1.5em 0 .3em;}
+nav ol {list-style-type:none;padding-left:0;}
+nav ol ol {padding-left:1em;font-size:.88em;}
+nav>ol>li {margin-top:1.1em;}
+nav a {text-decoration:none;}
+a {color:inherit;text-decoration:underline;overflow-wrap:anywhere;}
+.title {margin-top:22%;}
+.subtitle {font-size:1.28em;line-height:1.4;}
+.date {font-size:.9em;}
+p,li {overflow-wrap:anywhere;word-wrap:break-word;}
+.listing p,.kicker p {margin:0;page-break-after:avoid;break-after:avoid;}
+.output pre {border-top:0;padding-top:.24em;}
+td,th {word-break:normal;hyphens:auto;}
+nav li {line-height:1.3;}
+.cover {margin:0;}

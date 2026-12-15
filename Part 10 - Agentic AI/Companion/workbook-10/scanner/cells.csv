@@ -1,0 +1,9 @@
+scenario,row,column,text,score
+clean,West,Days,14,96
+letter,West,Days,I4,99
+uncertain,West,Days,14,48
+duplicate,West,Days,14,96
+duplicate,West,Days,21,97
+wrong_heading,West,Fee,14,98
+missing,East,Days,21,97
+zero,West,Days,00,97

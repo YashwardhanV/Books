@@ -1,0 +1,2 @@
+{"key":"index","base":"{\"front\":\"When does the search index refresh?\",\"back\":\"Every day at noon.\"}","trial":"{\"front\":\"On which days does search refresh at noon?\",\"back\":\"Weekdays only.\"}"}
+{"key":"draft","base":"{\"front\":\"Who may rename a draft?\",\"back\":\"Only its author.\"}","trial":"{\"front\":\"Who may rename it?\",\"back\":\"The author.\"}"}

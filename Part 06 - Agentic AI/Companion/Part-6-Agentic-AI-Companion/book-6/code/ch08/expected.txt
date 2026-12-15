@@ -1,0 +1,5 @@
+waiting 0
+forbidden
+saved
+closed
+effects 1

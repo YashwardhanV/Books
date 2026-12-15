@@ -1,0 +1,3 @@
+hand 48 hours
+graph 48 hours
+light 48 hours

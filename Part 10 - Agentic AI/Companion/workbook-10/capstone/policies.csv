@@ -1,0 +1,5 @@
+tenant,key,group,status,region,start_inclusive,end_exclusive,condition,days,event,section
+K,R3,desk,published,West,2026-06-01,2026-07-01,ordinary unopened,7,delivery,4
+K,R4,desk,published,West,2026-07-01,2026-08-01,ordinary unopened,14,delivery,4
+K,D5,editors,draft,West,2026-07-01,2026-08-01,ordinary unopened,21,delivery,4
+B,B4,desk,published,West,2026-07-01,2026-08-01,ordinary unopened,28,delivery,4

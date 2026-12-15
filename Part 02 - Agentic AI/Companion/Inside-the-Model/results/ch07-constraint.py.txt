@@ -1,0 +1,8 @@
+start ['1', '2}']
+may stop False
+1 ['0}', '}']
+may stop False
+10 ['}']
+may stop False
+10} []
+may stop True

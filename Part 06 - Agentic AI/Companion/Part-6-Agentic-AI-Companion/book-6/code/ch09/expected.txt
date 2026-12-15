@@ -1,0 +1,10 @@
+1 decide / invalid / 2 decide / read minutes / 3 decide / waiting
+minutes from day 1 (top 3)
+loops 30
+plans 20
+tools 10
+proposed label review
+saved
+closed
+stored 1
+last metric minutes

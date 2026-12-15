@@ -1,0 +1,8 @@
+split 2556 639 vocab 33
+unseen 1
+0 3.608 3.642
+100 1.933 2.158
+200 1.518 1.933
+400 0.952 1.856
+parameters 61377
+The of the is the same a page is thernel un the pagege fome e alfrak frant a beste ther aelectecan b

@@ -1,0 +1,17 @@
+[project]
+name = "agents-by-hand"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic==2.13.4", "python-dotenv==1.2.2"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.14.10"]
+
+[tool.ruff]
+line-length = 68
+[tool.ruff.lint]
+extend-select = ["E501", "I", "ANN"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = [".","ch09"]

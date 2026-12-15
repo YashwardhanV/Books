@@ -1,0 +1,8 @@
+1 decide
+1 open 2
+1 observe The agent loop
+2 decide
+done
+Found The agent loop
+step_limit
+timeout

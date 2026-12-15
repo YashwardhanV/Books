@@ -1,0 +1,4 @@
+eligible
+action denied
+scope denied
+budget denied

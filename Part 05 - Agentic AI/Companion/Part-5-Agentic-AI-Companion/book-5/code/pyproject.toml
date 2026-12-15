@@ -1,0 +1,14 @@
+[project]
+name = "part-five-labs"
+version = "1.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+ "pydantic==2.13.4", "pytest==8.4.2", "ruff==0.14.10",
+ "httpx==0.28.1", "fastapi==0.121.3", "pyjwt==2.10.1",
+ "python-dotenv==1.2.2", "streamlit==1.68.0", "uvicorn==0.52.0",
+ "pyyaml==6.0.3", "anyio==4.11.0",
+]
+[tool.ruff]
+line-length=54
+[tool.ruff.lint]
+extend-select=["ANN","I"]

@@ -1,0 +1,4 @@
+window,provisioned_hours,idle_hours_included,rupees_per_hour,input_tokens,output_tokens,accepted
+morning,3,0.6,32,720000,146000,1200
+afternoon,4,3.2,32,182000,41000,310
+evening,2,0.1,32,760000,152000,1360

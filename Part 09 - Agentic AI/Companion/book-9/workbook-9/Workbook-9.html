@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Workbook 9</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root{color-scheme:light dark;--accent:#0d665c;--line:#bacccf}
+body{max-width:43rem;padding:2rem 6%;margin:auto;font:1.12rem/1.57 Georgia,serif}
+h1,h2,.subtitle,nav, strong{font-family:system-ui,sans-serif}
+h1,h2{line-height:1.22;break-after:avoid}h1{margin:2em 0 1em;padding-top:.7em;border-top:2px solid var(--accent);font-size:1.65em}h2{font-size:1.1em;margin-top:2em;color:var(--accent)}
+.title{margin:.2em 0;font-size:2.7rem}.subtitle{margin:.3em 0 2em}
+nav{font-size:.94em;line-height:1.65}nav ul{padding-left:1.2em}nav>ul{list-style:none;padding:0}
+a,strong{color:var(--accent)}li{margin:0 0 .55em}p{margin:.7em 0}
+@media(prefers-color-scheme:dark){:root{--accent:#90e2d3;--line:#657a81}body{background:#101e28;color:#fff8ed}}
+@media print{h1:not(.title){break-before:page}body{font-size:11pt;padding:0;color:black;background:white}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Workbook 9</h1>
+<p class="subtitle">Part 9 : Agentic AI · Frameworks, Fine-tuning and
+Serving</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#how-to-work" id="toc-how-to-work">How to work</a></li>
+<li><a href="#chapter-1-what-a-framework-buys-you" id="toc-chapter-1-what-a-framework-buys-you">Chapter 1 · What a
+framework buys you</a></li>
+<li><a href="#chapter-2-langgraph" id="toc-chapter-2-langgraph">Chapter
+2 · LangGraph</a></li>
+<li><a href="#chapter-3-lightweight-options" id="toc-chapter-3-lightweight-options">Chapter 3 · Lightweight
+options</a></li>
+<li><a href="#chapter-4-when-to-fine-tune" id="toc-chapter-4-when-to-fine-tune">Chapter 4 · When to
+fine-tune</a></li>
+<li><a href="#chapter-5-supervised-fine-tuning" id="toc-chapter-5-supervised-fine-tuning">Chapter 5 · Supervised
+fine-tuning</a></li>
+<li><a href="#chapter-6-beyond-supervision" id="toc-chapter-6-beyond-supervision">Chapter 6 · Beyond
+supervision</a></li>
+<li><a href="#chapter-7-serving-open-models" id="toc-chapter-7-serving-open-models">Chapter 7 · Serving open
+models</a></li>
+<li><a href="#project-a-one-review-across-two-implementations" id="toc-project-a-one-review-across-two-implementations">Project A · One
+review across two implementations</a></li>
+<li><a href="#project-b-from-reviewed-extracts-to-a-served-card" id="toc-project-b-from-reviewed-extracts-to-a-served-card">Project B ·
+From reviewed extracts to a served card</a></li>
+<li><a href="#shelf-v7-evidence-sheet" id="toc-shelf-v7-evidence-sheet">Shelf v7 evidence sheet</a></li>
+</ul>
+</nav>
+<h1 id="how-to-work">How to work</h1>
+<p>Start with the offline examples in the companion README. Save your
+own work in a separate folder. Each chapter has four exercises. The two
+projects at the end connect them. The project briefs leave the
+implementation and solutions to you.</p>
+<p>Use fictional passages until you have established which training,
+hosting and review uses are permitted for your sources. Keep raw private
+content out of public repositories. For each result, record the date,
+code revision and exact inputs.</p>
+<p><strong>Evidence labels</strong> help you distinguish what you can
+claim. Mark a paper calculation as <em>estimated</em>, a fake-client
+observation as <em>simulated</em>, a device measurement as
+<em>measured</em> and an incomplete check as <em>open</em>.</p>
+<h1 id="chapter-1-what-a-framework-buys-you">Chapter 1 · What a
+framework buys you</h1>
+<h2 id="follow-the-second-save">1.1 Follow the second save</h2>
+<p>Read the supplied events.csv in timestamp order. Group events by
+operation, then by attempt. Identify which facts rule out a display-only
+duplicate. Propose a new sequence of events after your repair.</p>
+<p><strong>Submit</strong> a short incident note containing the first
+uncertain outcome, the first point where the problem became visible and
+one observation still missing.</p>
+<h2 id="find-the-retry-owner">1.2 Find the retry owner</h2>
+<p>Give a fake client its own two-attempt policy. Call it through the
+chapter router under repeated timeouts. Record every invocation and
+every underlying attempt. Now keep only one owner of retries.</p>
+<p><strong>Check</strong> that a malformed response consumes no extra
+transport attempt. Confirm that a second timeout leads to a documented
+terminal outcome.</p>
+<h2 id="read-an-upgrade-notice">1.3 Read an upgrade notice</h2>
+<p>Choose an installed dependency and find one release note affecting
+defaults, persistence or deprecation. Record your installed version, the
+target version and the affected symbol. Trace the symbol to the actual
+call site.</p>
+<p><strong>Submit</strong> a paragraph recommending an immediate change,
+a scheduled migration or no action. Include one test that could prove
+your interpretation wrong.</p>
+<h2 id="leave-the-framework">1.4 Leave the framework</h2>
+<p>Imagine that the graph dependency disappears next month. List the
+saved cards, waiting approvals, old traces and display events you would
+still need. Rank each by recovery difficulty.</p>
+<p><strong>Check</strong> that an ordinary saved card remains readable
+without executing its old workflow.</p>
+<h1 id="chapter-2-langgraph">Chapter 2 · LangGraph</h1>
+<h2 id="follow-every-branch">2.1 Follow every branch</h2>
+<p>Run the review example with a passage, an empty passage, an explicit
+rejection and a string containing the word false. Use fresh thread
+identifiers. Record which updates arrive before each outcome.</p>
+<p><strong>Submit</strong> a table of initial input, pause count, resume
+value and final result. Explain how the caller knows whether a decision
+is pending.</p>
+<h2 id="observe-replay">2.2 Observe replay</h2>
+<p>Add a diagnostic counter before the interrupt in a private copy. Add
+another after it. Pause and resume once. Repeat with an independently
+created graph and saver.</p>
+<p><strong>Check</strong> which count changes on replay and whether the
+new saver can locate the interrupted execution. Keep all effects within
+the test process.</p>
+<h2 id="change-a-source-during-review">2.3 Change a source during
+review</h2>
+<p>Use two synthetic revisions of schedule V2. In revision A, the
+duration is 48 hours. In B, it is 31 hours. Approve the old preview
+after changing the active source.</p>
+<p><strong>Submit</strong> the message shown to the reader, the source
+revision stored with the preview and a test demonstrating that stale
+approval cannot commit.</p>
+<h2 id="join-two-evidence-branches">2.4 Join two evidence branches</h2>
+<p>One search returns voice and V2. Another returns V2 and T2. Introduce
+a second copy of V2 with conflicting content. Define how you handle
+duplicates, order and conflicts.</p>
+<p><strong>Check</strong> that reversing branch completion order
+preserves the evidence decision. Document whether conflicts stop the run
+or require review.</p>
+<h1 id="chapter-3-lightweight-options">Chapter 3 · Lightweight
+options</h1>
+<h2 id="reproduce-the-comparison">3.1 Reproduce the comparison</h2>
+<p>Count the nonblank implementation lines in compare.py under the
+book’s rule. Repeat after moving graph compilation and agent
+construction into shared setup. Report both measurements.</p>
+<p><strong>Explain</strong> whether your second count changes the
+maintenance work or simply moves code outside the measured region.</p>
+<h2 id="observe-invalid-output">3.2 Observe invalid output</h2>
+<p>Return a card with an extra field, one with an empty answer and one
+with a convincing wrong duration. Use each implementation. Record where
+each failure becomes visible.</p>
+<p><strong>Submit</strong> a shared application error vocabulary and one
+test for a structurally valid but unsupported claim.</p>
+<h2 id="test-input-propagation">3.3 Test input propagation</h2>
+<p>Replace the fixed fake with a recording double. Send one voice
+question and one typed question. Check exactly what text arrives at each
+boundary. Where a library uses messages, inspect the user message
+separately from schema instructions.</p>
+<p><strong>Check</strong> that an implementation cannot pass simply by
+returning the same fixed answer for both inputs.</p>
+<h2 id="defend-a-choice">3.4 Defend a choice</h2>
+<p>Choose one implementation for a batch import, one for an approval
+service and one for a deterministic citation formatter. Write down the
+existing infrastructure each choice assumes.</p>
+<p><strong>Submit</strong> one decision record per workload. Include a
+condition that would change your recommendation and the cost of
+switching.</p>
+<h1 id="chapter-4-when-to-fine-tune">Chapter 4 · When to fine-tune</h1>
+<h2 id="diagnose-before-training">4.1 Diagnose before training</h2>
+<p>Create three copies of the same failure. Remove the source in one,
+strip the heading in another and preserve perfect evidence in the third.
+Keep the question fixed.</p>
+<p><strong>Submit</strong> the exact packed input for each synthetic
+case, the earliest failed stage and the smallest credible repair.</p>
+<h2 id="build-an-oracle-comparison">4.2 Build an oracle comparison</h2>
+<p>Take twelve permitted cases spanning direct rules and exceptions. Run
+ordinary retrieval and reviewer-selected evidence with one frozen
+prompt. Label both outputs independently.</p>
+<p><strong>Check</strong> how many failures survive the ideal passage.
+Record missing-source, selection, packing and generation problems
+separately.</p>
+<h2 id="look-beyond-the-mean">4.3 Look beyond the mean</h2>
+<p>Use paired.csv. Count the four paired outcomes, total acceptance
+rates and changes by source group. Compute a second result giving every
+group equal weight. Investigate any reversals.</p>
+<p><strong>Submit</strong> a release decision under a rule prohibiting
+new critical failures. Keep the rule fixed while calculating the
+results.</p>
+<h2 id="calculate-the-review-budget">4.4 Calculate the review
+budget</h2>
+<p>Estimate how many minutes you need for first review, second review
+and disagreement resolution. Compare a monthly volume of 200 cards with
+2,000. Use observed editing times or clearly labelled assumptions.</p>
+<p><strong>Check</strong> how your decision changes if the model needs
+another training run every three months.</p>
+<h1 id="chapter-5-supervised-fine-tuning">Chapter 5 · Supervised
+fine-tuning</h1>
+<h2 id="inspect-the-label-boundary">5.1 Inspect the label boundary</h2>
+<p>Run adapter.py and identify the earliest label that contributes to
+next-token loss. In the notebook, decode the corresponding boundary of a
+real training row. Compare the token sequence with your expected
+assistant response.</p>
+<p><strong>Submit</strong> one redacted or synthetic example with prompt
+length, supervised length and final token. Explain what would happen
+after a second manual shift.</p>
+<h2 id="make-leakage-visible">5.2 Make leakage visible</h2>
+<p>Copy cards.jsonl into a working directory. Introduce a duplicate key,
+a repeated passage with changed whitespace and a group crossing the
+split. Run the validator after each change. Then introduce a
+paraphrase.</p>
+<p><strong>Check</strong> which mistakes the program detects. Design a
+second inspection for the paraphrase and explain how you avoid treating
+independent facts as duplicates.</p>
+<h2 id="run-the-adapter-lab">5.3 Run the adapter lab</h2>
+<p><strong>Runs on your machine.</strong> Use the notebook with the
+supplied records first. Preserve the base commit, trainable count, four
+logged losses, peak memory and paired development outputs. Repeat with
+four-bit loading if supported.</p>
+<p><strong>Submit</strong> two separate records of the configurations.
+If either path is unavailable, document the blocker. Keep the small
+sample result separate from any quality claim.</p>
+<h2 id="conduct-a-blinded-review">5.4 Conduct a blinded review</h2>
+<p>Prepare a broader, independent test set using source groups
+appropriate to your claim. Freeze the candidate, generate its paired
+output and use the blind review tool. Record critical comparisons before
+opening the mapping.</p>
+<p><strong>Check</strong> that every requested case has two outcomes.
+Report wins, losses, uncertainty, group counts and examples of preserved
+and lost conditions.</p>
+<h1 id="chapter-6-beyond-supervision">Chapter 6 · Beyond
+supervision</h1>
+<h2 id="reproduce-the-margin">6.1 Reproduce the margin</h2>
+<p>Calculate the policy and reference gaps for chosen and rejected
+scores of minus eight and minus nine against a reference of minus three
+and minus five. Try beta values of 0.1 and 0.5.</p>
+<p><strong>Submit</strong> both losses and a short explanation of why
+the absolute response probability alone does not decide the preference
+change.</p>
+<h2 id="build-a-difficult-pair-set">6.2 Build a difficult pair set</h2>
+<p>Write eight pairs from four independent sources. Include cases where
+the longer answer deserves to win, cases where brevity wins and cases of
+equal length. Keep both answers grammatical.</p>
+<p><strong>Check</strong> whether another reviewer can predict the
+winner from length alone. Keep ties outside the strict-pair training
+input. Run the optional DPO experiment using only approved training
+rows.</p>
+<h2 id="review-a-teacher">6.3 Review a teacher</h2>
+<p><strong>Runs on your machine.</strong> Use a locally available
+teacher on training passages. Flag unsupported numbers, vague subjects
+and questions that reveal their own answers. Record minutes spent
+reviewing rejected proposals too.</p>
+<p><strong>Submit</strong> raw generation count, accepted count, time
+per accepted example and one synthetic reproduction of a teacher
+mistake. Compare with your own writing time.</p>
+<h2 id="improve-ranking">6.4 Improve ranking</h2>
+<p>Run rank.py. Add cases where both candidates have the same mode, then
+cases with a missing mode. Measure the first relevant position before
+and after fitting. Keep the evaluation pairs separate.</p>
+<p><strong>Explain</strong> whether a learned feature or a deterministic
+filter better handles a mandatory eligibility rule. Identify a problem
+no re-ranker could repair.</p>
+<h1 id="chapter-7-serving-open-models">Chapter 7 · Serving open
+models</h1>
+<h2 id="estimate-memory">7.1 Estimate memory</h2>
+<p>Use 24 layers, four key-value heads, a head width of 128 and two-byte
+cache elements. Compare four and twelve active sequences of 1,536
+tokens. Add a hypothetical three-billion-parameter base at 16 bits.</p>
+<p><strong>Submit</strong> the estimate in GiB, the assumptions you
+excluded and the first quantity you would measure after launch.</p>
+<h2 id="schedule-a-burst">7.2 Schedule a burst</h2>
+<p>Two slots are available. Request A needs three steps and B needs
+nine. C arrives after step one and needs four steps. D arrives after
+step three and needs two. Keep arrival order among waiting jobs.</p>
+<p><strong>Submit</strong> completion times for fixed groups and
+continuous admission. Name one hardware effect that could change your
+predicted speedup.</p>
+<h2 id="measure-a-local-endpoint">7.3 Measure a local endpoint</h2>
+<p><strong>Runs on your machine.</strong> Follow SERVING.md. Record a
+cold request separately. Compare at least two worker counts for the same
+workload. Repeat with varied passages if you have suitable local
+capacity.</p>
+<p><strong>Check</strong> p95, errors, wall time, token counts, shape
+failures and factual errors. Keep missing usage values separate. Explain
+why the sample client cannot report first-token latency.</p>
+<h2 id="reconcile-two-bills">7.4 Reconcile two bills</h2>
+<p>Use windows.csv to compute blended cost, output-only cost and
+accepted-card cost per row. Compare the combined period using total
+spend and total usage. Account for idle time once.</p>
+<p><strong>Submit</strong> a break-even estimate against an invented
+hosted tariff with separate input and output rates. State the volume at
+which your machine would miss its latency objective.</p>
+<h1 id="project-a-one-review-across-two-implementations">Project A · One
+review across two implementations</h1>
+<p>Build a small review service in your own repository. Begin with the
+same entry contract for the hand-built and graph paths. Give the two
+paths identical synthetic evidence. Keep live writes disabled on the
+comparison path.</p>
+<ol type="1">
+<li>Preserve the voice and typed distinction. Support a missing
+reference, ambiguous request and rejected draft.</li>
+<li>Pause a draft and restart the worker. Resume the original revision
+through persistent storage.</li>
+<li>Change a source after review begins. Check that the earlier decision
+cannot authorise the new content.</li>
+<li>Simulate a lost response after a successful test-store commit. Retry
+with the original operation identity.</li>
+<li>Compare selected sources, answers, attempts, final state and
+committed identities. Explain any differences.</li>
+</ol>
+<p><strong>Submission</strong> includes a small diagram, two replayable
+traces, a regression suite and a one-page decision record. A passing
+project preserves the evidence contract, recovers the waiting draft and
+commits only one intended save.</p>
+<h1 id="project-b-from-reviewed-extracts-to-a-served-card">Project B ·
+From reviewed extracts to a served card</h1>
+<p>Use permitted notes covering independent source families. Define the
+claim first. Select a split that can test it. Freeze a strong baseline
+and a release rule before opening the final comparison.</p>
+<ol type="1">
+<li>Prepare the inventory, examples and split manifest. Review
+extraction boundaries and likely duplicates.</li>
+<li>Compare ordinary retrieval with ideal evidence. Describe the
+remaining generation problem.</li>
+<li>Train an adapter and reload it. Use development groups to choose one
+candidate. Document every attempted configuration.</li>
+<li>Generate final pairs and perform a blind review. Report
+disagreements, critical failures and source-level uncertainty.</li>
+<li>Serve the candidate privately if suitable hardware is available.
+Verify that the requested alias identifies the adapter. Compare notebook
+and served outputs.</li>
+<li>Measure a complete usage window. Report cost per million tokens and
+per accepted card. Keep hypothetical rates visibly labelled.</li>
+</ol>
+<p><strong>Submission</strong> includes a model record, a review report,
+a serving log and a release decision. A failed quality comparison is a
+valid experiment. Keep the improvement milestone open until fresh
+evidence supports it.</p>
+<h1 id="shelf-v7-evidence-sheet">Shelf v7 evidence sheet</h1>
+<p>Copy the provided release.md into your project notes. Link each claim
+to a specific artefact. Avoid publishing private source passages, raw
+checkpoint data or credentials.</p>
+<ul>
+<li>Gate C still passes on the revision under review.</li>
+<li>The hand-built and graph paths coexist and agree on required
+evidence.</li>
+<li>The framework choice and the choice to train are independently
+justified.</li>
+<li>A reloaded small model improves the declared task under the frozen
+rule.</li>
+<li>A live endpoint serves the intended model and reports a measured
+cost window.</li>
+<li>An approved draft saves once, rejection saves nothing and a stale
+review expires.</li>
+<li>The fallback is named, tested and visible in the trace.</li>
+</ul>
+<p>Mark each item <em>demonstrated</em>, <em>failed</em> or
+<em>open</em>. Keep observations about the teaching programs separate
+from claims about your own Shelf deployment.</p>
+</body>
+</html>

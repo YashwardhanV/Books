@@ -1,0 +1,6 @@
+single 1
+Bound the steps. [C2]
+compare 2
+Bound the steps. [C2]
+Check the goal. [C5]
+clarify

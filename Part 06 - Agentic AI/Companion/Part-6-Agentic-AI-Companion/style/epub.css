@@ -1,0 +1,24 @@
+body{font-family:serif;line-height:1.48;margin:0 4%;text-align:left;}
+h1,h2,h3,nav,header,caption,.part{font-family:sans-serif;text-align:left;line-height:1.2;hyphens:none;}
+h1,h2,h3{page-break-after:avoid;break-after:avoid;}
+h1{font-size:1.8em;letter-spacing:-.025em;margin:1.4em 0 1.2em;border-top:.15em solid;padding-top:.65em;}
+h2{font-size:1.34em;margin:1.6em 0 .65em;}
+h3{font-size:1.09em;margin:1.45em 0 .5em;}
+p{margin:.57em 0;orphans:2;widows:2;}
+blockquote{margin:1em 0;padding:.15em 0 .15em .95em;border-left:.18em solid;font-size:.95em;}
+code,pre{font-family:monospace;hyphens:none;text-align:left;}
+pre{font-size:.78em;line-height:1.32;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;border-top:1px solid;border-bottom:1px solid;padding:.62em 0;margin:.72em 0;}
+pre code{font-size:1em;white-space:pre-wrap;}
+code{font-size:.9em;overflow-wrap:anywhere;}
+table{font-family:sans-serif;font-size:.85em;width:100%;border-collapse:collapse;line-height:1.3;margin:1em 0;}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid;padding:.48em .28em;overflow-wrap:anywhere;}
+th{border-top:2px solid;}
+ul,ol{padding-left:1.3em;}li{margin-bottom:.45em;}
+nav ol{list-style-type:none;padding-left:0;}nav ol ol{margin:.6em 0 1em .8em;font-size:.88em;}
+nav a{text-decoration:none;color:inherit;}
+a{overflow-wrap:anywhere;} .subtitle{font-size:1.5em;}
+.titlepage{text-align:left;}
+img{max-width:100%;height:auto;}
+@media screen and (max-width:480px){
+pre{font-size:.72em;line-height:1.4;}
+}

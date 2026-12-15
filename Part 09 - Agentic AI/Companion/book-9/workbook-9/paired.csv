@@ -1,0 +1,11 @@
+key,group,kind,base,trial,new_critical
+p1,import,limit,1,0,1
+p2,import,unit,1,1,0
+p3,voice,scope,0,1,0
+p4,voice,scope,0,1,0
+p5,voice,unit,1,1,0
+p6,voice,scope,0,1,0
+p7,voice,limit,0,0,0
+p8,voice,scope,0,1,0
+p9,reading,limit,1,0,0
+p10,reading,scope,1,1,0

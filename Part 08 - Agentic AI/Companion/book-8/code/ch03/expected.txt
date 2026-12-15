@@ -1,0 +1,5 @@
+result=degraded
+{"step": "model.plan", "status": "UNSET"}
+{"step": "retrieve", "status": "ERROR"}
+{"step": "tool.open", "status": "UNSET"}
+{"step": "question", "status": "UNSET"}

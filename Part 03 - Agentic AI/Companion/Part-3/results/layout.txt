@@ -1,0 +1,6 @@
+Counter({'Total whitespace-separated words': 34170, 'Navigation links checked': 102, 'Matched Python listings': 20, 'Chapters': 9, 'Tables': 8})
+400 pt layout 197 screens
+Rendered all pages and captured 8 layout samples.
+600 pt layout 118 screens
+Rendered all pages and captured 8 layout samples.
+Checked text and image-only PDF fixtures.

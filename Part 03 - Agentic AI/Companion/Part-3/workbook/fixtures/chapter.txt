@@ -1,0 +1,7 @@
+Chapter OS-1, revision 14. Fictional classroom system.
+
+S1. A time slice in this example is ten milliseconds. It limits one turn on a processor.
+S2. The Cedar queue holds ready tasks waiting for processor time. No fixed waiting duration is promised.
+S3. Blocked tasks await an event. After a successful input operation, a blocked task can return to the ready queue.
+S4. The scheduler chooses the next ready task. Finishing an input operation does not guarantee immediate execution.
+S5. A console exercise asks the student to print BLUE. This is an example of output text.

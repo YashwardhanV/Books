@@ -1,0 +1,42 @@
+Part 10 | Verification record | 15 December 2026
+Local examples with synthetic data. No pilot, deployment, physical Kindle or live service integration was tested.
+Python unit tests and lint
+Python 3.12.16
+..................                                                       [100%]
+18 passed in 0.07s
+All checks passed!
+Chapter 1 printed output matched.
+Chapter 2 printed output matched.
+Chapter 3 printed output matched.
+Chapter 4 printed output matched.
+Chapter 5 printed output matched.
+Chapter 6 printed output matched.
+Chapter 7 printed output matched.
+Chapter 8 printed output matched.
+Synthetic timing replay
+current 22 34
+bookmark 26 36
+card 32 38
+both, gained, lost, neither 23 9 3 5
+Tesseract scan compared with saved positions
+tesseract 5.5.0
+Java 21 compilation and unit tests
+-------------------------------------------------------------------------------
+Test set: field.DeskTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in field.DeskTest
+R4 | 14 days from delivery
+refer
+EPUBCheck 5.4.0 | Book
+Validating using EPUB version 3.4 rules.
+No errors or warnings detected.
+Messages: 0 fatals / 0 errors / 0 warnings / 0 infos
+
+EPUBCheck completed
+EPUBCheck 5.4.0 | Workbook
+Validating using EPUB version 3.4 rules.
+No errors or warnings detected.
+Messages: 0 fatals / 0 errors / 0 warnings / 0 infos
+
+EPUBCheck completed
+The book was previewed with a local reflowable EPUB renderer and simulated dark mode. The main EPUB has 8 chapters, 3 appendices, and a two-level table of contents.

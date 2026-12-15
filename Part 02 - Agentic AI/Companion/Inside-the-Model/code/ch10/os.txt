@@ -1,0 +1,25 @@
+The process asks for a page. The page table entry is missing. The processor saves the instruction address and transfers control to the kernel. A page fault is a question about an address. The kernel must decide whether the question has a valid answer.
+
+The kernel checks the region that contains the address. A read from a valid region may require a page from a file. A write to a protected region may end the process. The kernel checks the access type before it changes the page table.
+
+A frame is a place in physical memory. A page is a unit of virtual memory. A page table connects the two. The kernel finds a free frame and reads the page into the frame. While the read is in progress the process can sleep. The scheduler can run a different process.
+
+When the read completes, the kernel updates the page table entry and wakes the process. The processor can now retry the instruction. The address is the same. The state of the page table has changed.
+
+Consider a second process that reads the same file. The kernel may already have a copy of the page in memory. The second process can map the same frame for reading. The two virtual addresses can differ even when the physical frame is the same.
+
+A private mapping gives each process its own view of a file. At first the kernel can protect a shared page against writes. The first write causes a page fault. The kernel allocates a new frame and copies the page. The writer gets a writable mapping of the new frame.
+
+The other process still reads the old page. The kernel changes only the mapping that needs to change. Copy on write saves work when a process never changes most of its pages. It also moves some of the cost to the first write.
+
+A process can ask for more memory than the machine has free. The kernel must find a frame before it can bring a missing page into memory. A clean page from a file can sometimes be discarded. A dirty page may need a write before the frame can be reused.
+
+The scheduler selects a process that can run. If the process waits for a page, another process may run instead. When a page is ready, the kernel can move the waiting process to a ready queue. The scheduler still has to select it.
+
+A page fault does not always need a disk read. The kernel may have the page in memory. It may need only to change a mapping. A page fault that waits for storage can take much longer. A count of page faults alone cannot tell you how long the process waited.
+
+The process reads a byte from a file. The page is already in memory. The kernel can satisfy the read from the page cache. If the page is missing, the kernel can ask the storage device for it. The process may sleep while the read is in progress.
+
+A write to a file can change a page in memory before the storage device receives the new data. The kernel keeps track of dirty pages. The time to copy a byte into a page is different from the time to make the change durable.
+
+The next instruction asks for a different address. The processor checks the translation again. A valid entry lets the process continue. If the entry is missing, the kernel must inspect the mapping and decide what to do. The same sequence can repeat many times while the process runs.

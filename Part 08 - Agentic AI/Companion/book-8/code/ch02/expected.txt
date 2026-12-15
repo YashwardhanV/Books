@@ -1,0 +1,2 @@
+True 1.00 1.00 pass=True
+True 0.67 0.67 pass=False

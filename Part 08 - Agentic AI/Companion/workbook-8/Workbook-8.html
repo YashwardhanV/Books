@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Workbook 8 · Production Agents</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root{color-scheme:light dark;--ink:#14263d;--paper:#fffdf8;--link:#006651;--rule:#a0c1b6}
+@media(prefers-color-scheme:dark){:root{--ink:#f6f1e4;--paper:#121c2b;--link:#95e8cf;--rule:#44645e}}
+body{background:var(--paper);color:var(--ink);font:1.13rem/1.6 Georgia,serif;max-width:41rem;margin:2rem auto;padding:0 5% 5rem}
+header,nav,h1,h2,h3,strong{font-family:system-ui,sans-serif}
+header{padding:1.2rem 0}h1,h2,h3{line-height:1.2;break-after:avoid}
+h1{font-size:1.7em;border-top:3px solid var(--rule);padding-top:1em;margin:2em 0 .85em}
+h1.title{font-size:2em;margin:0;padding-top:.35em}h2{font-size:1.35em;margin-top:2em;color:var(--link)}
+h3{font-size:1em;margin:1.6em 0 .6em}nav{font-size:.9em}nav ul{padding-left:1.2rem}
+a{color:var(--link);text-underline-offset:3px}li{margin:.3em 0}code{overflow-wrap:anywhere}
+@media print{body{font-size:11pt;color:#111;background:white}h1:not(.title){break-before:page}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Workbook 8 · Production Agents</h1>
+<p class="subtitle">Part 8 : Agentic AI</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#your-working-agreement" id="toc-your-working-agreement">Your working agreement</a></li>
+<li><a href="#chapter-1-agentic-rag-and-research-agents" id="toc-chapter-1-agentic-rag-and-research-agents">Chapter 1 · Agentic
+RAG and research agents</a>
+<ul>
+<li><a href="#project-a-research-assistant-agent" id="toc-project-a-research-assistant-agent">Project A · Research
+Assistant Agent</a></li>
+</ul></li>
+<li><a href="#chapter-2-agent-evals" id="toc-chapter-2-agent-evals">Chapter 2 · Agent evals</a>
+<ul>
+<li><a href="#project-b-agent-test-bench" id="toc-project-b-agent-test-bench">Project B · Agent Test
+Bench</a></li>
+</ul></li>
+<li><a href="#chapter-3-observability" id="toc-chapter-3-observability">Chapter 3 · Observability</a></li>
+<li><a href="#chapter-4-failure-engineering" id="toc-chapter-4-failure-engineering">Chapter 4 · Failure
+engineering</a></li>
+<li><a href="#chapter-5-the-threat-model" id="toc-chapter-5-the-threat-model">Chapter 5 · The threat
+model</a></li>
+<li><a href="#chapter-6-defences" id="toc-chapter-6-defences">Chapter 6
+· Defences</a></li>
+<li><a href="#chapter-7-cost-engineering" id="toc-chapter-7-cost-engineering">Chapter 7 · Cost
+engineering</a></li>
+<li><a href="#chapter-8-the-data-flywheel" id="toc-chapter-8-the-data-flywheel">Chapter 8 · The data
+flywheel</a></li>
+<li><a href="#shelf-v6-gate-c-record" id="toc-shelf-v6-gate-c-record">Shelf v6 · Gate C record</a></li>
+</ul>
+</nav>
+<h1 id="your-working-agreement">Your working agreement</h1>
+<p>Use a throwaway collection of fictional study cards. Keep all effects
+local. Use the fake client until your tests can distinguish a valid
+response from a fluent mistake. The two project briefs share a fixture
+so your second project can grade your first.</p>
+<p>Read the chapter before opening its section. Write your prediction
+before running a program. Keep the input, observed result and one
+decision in a short work log. The examples in the book are worked
+demonstrations. The exercises and projects below are yours to
+implement.</p>
+<p>The data folder holds a paper library in JSON, evaluation scenarios
+in JSON Lines and a four-row accounting worksheet in CSV. Each line of a
+JSON Lines file is a complete JSON object. Dates and rules are
+fictional. No external account is required for local work.</p>
+<h1 id="chapter-1-agentic-rag-and-research-agents">Chapter 1 · Agentic
+RAG and research agents</h1>
+<p><strong>1. Where did the answer come from?</strong> Open the cards
+file and draw the two chains of evidence. Underline the field that
+establishes which rule governs each question. Delete the applicable
+destination in a copy. Record what the assistant can still honestly
+claim.</p>
+<p><strong>2. A correction changes the subject.</strong> Use a
+conversation that starts with voice, switches to text and then asks
+which lasts longer. List the facts you may retain across each turn.
+Record the current subject separately from the earlier answer. Include a
+case where the reader begins with “How long?”</p>
+<p><strong>3. A new edition arrives.</strong> Write a second fixture
+where the approved voice duration changes and the former schedule
+remains available for historical questions. Decide how your assistant
+selects a revision. Demonstrate one current request, one historical
+request and one conflicting record.</p>
+<p><strong>Evidence to keep.</strong> Save the final answer, applicable
+revision, source chain, number of reads and stopping reason for each
+scenario.</p>
+<h2 id="project-a-research-assistant-agent">Project A · Research
+Assistant Agent</h2>
+<p>Build a local command-line reader that answers questions from the
+fictional card collection. It must be usable with a deterministic
+planner. A live Ollama planner is an optional second adapter. Never send
+private study material to an external service.</p>
+<h3 id="milestone-a1-define-the-contract">Milestone A1 · Define the
+contract</h3>
+<p>Define a request with question, permitted collection, revision and
+conversation identity. Define a result with outcome, supported claims,
+evidence identifiers, observed operations and stop reason. Separate the
+trusted reader context from model-supplied data.</p>
+<p>Decide which requests require no retrieval. Declare the maximum
+steps, elapsed time and evidence size. Record how you handle an expired
+request. Your planner may offer a small set of routes. Your code must
+enforce what each route can do.</p>
+<h3 id="milestone-a2-resolve-evidence">Milestone A2 · Resolve
+evidence</h3>
+<p>Support voice and typed sessions, a two-part comparison and an
+ambiguous request. Use a reference discovered from the first read for
+the next read. Confirm that draft records cannot silently replace
+approved ones. Keep the exact source for each claim.</p>
+<p>Add one fixture with a missing link and another with a cycle. State
+whether an unresolved branch allows a partial answer. Keep the terms of
+your comparison explicit when converting units.</p>
+<h3 id="milestone-a3-check-the-answer">Milestone A3 · Check the
+answer</h3>
+<p>Give the verifier a proposed answer, the question and the permitted
+evidence. Require support for the subject and duration. If the answer
+adds an unsupported exception, narrow or withhold it. Keep the viewer’s
+source key separate from display text.</p>
+<h3 id="milestone-a4-demonstrate-the-interface">Milestone A4 ·
+Demonstrate the interface</h3>
+<p>Run the first six cases in the shared scenarios file and at least two
+new cases of your own. Save a short transcript containing synthetic
+material only. Include a greeting with zero reads and a completed chain
+with two distinct references.</p>
+<p><strong>Acceptance criteria.</strong> A changed approved duration
+changes the answer. A missing destination never borrows the other
+schedule. An ambiguous first turn prompts clarification. A cycle stops
+within budget. A correction updates the subject. Every displayed
+citation opens the permitted revision.</p>
+<p><strong>Deliverables.</strong> Keep the program, data contracts,
+fixture versions, tests, a sample session and a paragraph explaining a
+limitation. Save your baseline before beginning Project B.</p>
+<h1 id="chapter-2-agent-evals">Chapter 2 · Agent evals</h1>
+<p><strong>4. Separate the three scores.</strong> On paper, score a
+reversed path, a duplicate open, a missing citation and a correct cached
+response. Choose a separate rule for the warm cache. Explain the
+denominator for every fraction, including a zero-call case.</p>
+<p><strong>5. Build a simulated reader.</strong> Design a three-turn
+conversation with an ambiguous start and a corrected subject. Make the
+next message depend on the previous response. Keep the grading
+information outside those messages. Stop after a fixed number of turns
+and preserve the first failure.</p>
+<p><strong>6. Find a hidden regression.</strong> Invent two releases
+with the same overall pass count and different failures. Write their
+paired change table. Mark one mandatory case. Defend a release decision
+using the changed cases.</p>
+<p><strong>Evidence to keep.</strong> Save one outcome failure, one
+trajectory failure and one valid alternative route that passes your
+rules.</p>
+<h2 id="project-b-agent-test-bench">Project B · Agent Test Bench</h2>
+<p>Build an evaluation runner that accepts an adapter for any agent able
+to expose the agreed observations. Begin with Project A and a scripted
+fixture agent. Your scorer should remain reusable when the underlying
+framework changes.</p>
+<h3 id="milestone-b1-normalize-a-run">Milestone B1 · Normalize a
+run</h3>
+<p>Accept an adapter that starts fresh state, accepts a turn and returns
+a final record. Separate proposed calls, authorized calls, physical
+attempts and verified effects when available. Declare missing
+observations as unavailable. A required missing observation makes a case
+inconclusive or failing under your published rule.</p>
+<p>Create a versioned case file with identifiers, fixture names,
+starting conditions, visible messages and private expectations. Include
+at least one no-call case and one multi-turn correction. Keep expected
+results away from the agent input.</p>
+<h3 id="milestone-b2-score-and-explain">Milestone B2 · Score and
+explain</h3>
+<p>Report outcome success, evidence coverage, call precision and recall,
+required ordering, efficiency and forbidden effects. Handle zero
+denominators explicitly. Allow equivalent independent read orders. Give
+the reviewer a short reason for each failure.</p>
+<p>Report category counts and paired changes from a baseline. The
+default report should contain no raw private prompts. Keep a
+machine-readable summary and a brief human-readable table.</p>
+<h3 id="milestone-b3-test-the-tester">Milestone B3 · Test the
+tester</h3>
+<p>Use a prepared candidate that returns the right duration with one
+extra open. Another candidate should use the right operations in the
+wrong order. A third should omit a citation. Confirm that the report
+attributes the failures to different properties.</p>
+<p>Also run an empty selection. Your release command must fail if
+mandatory cases are missing. Include one deliberately improved candidate
+and show that it can pass. Save the process exit status alongside the
+report.</p>
+<h3 id="milestone-b4-connect-the-gate">Milestone B4 · Connect the
+gate</h3>
+<p>Adapt the example workflow for your own repository layout. Run the
+evaluation command on a proposed change. Keep a failing run for an
+intentional fixture regression and a passing run for its repair. Check
+the relevant branch rule. Use fake data and a deterministic model for
+this job.</p>
+<p><strong>Acceptance criteria.</strong> The same scorer evaluates two
+adapters without importing either implementation into scoring rules. It
+detects an invalid path even when the answer is right. It reports empty
+groups, limits the simulated conversation and returns a failing exit
+status for a blocked release.</p>
+<p><strong>Deliverables.</strong> Keep the adapter contract, runner,
+reviewed cases, two example reports, local command, workflow and links
+to your own runs. Record what the offline suite cannot prove about a
+live model.</p>
+<h1 id="chapter-3-observability">Chapter 3 · Observability</h1>
+<p><strong>7. Reconstruct the tree.</strong> List each span’s identity,
+parent, status and result for one synthetic failure. Identify which
+operation ended first. Explain why an ordinary transport response could
+still give the reader a degraded result.</p>
+<p><strong>8. Find the critical path.</strong> Start two independent
+reads at 50 milliseconds. They finish at 190 and 330. Verification then
+takes 80. Compare the effect of reducing each read separately by 60.
+Record total work as well as elapsed time.</p>
+<p><strong>9. Design a dashboard.</strong> Specify a unit, start event,
+end event, denominator and missing-data policy for each headline
+measurement. Include a request whose last model call has no usage data.
+Optional local work can export the synthetic trace to Phoenix.</p>
+<p><strong>Evidence to keep.</strong> Save the trace tree, your timing
+calculation and a dashboard sketch. Remove all unnecessary payloads
+before saving a diagnostic example.</p>
+<h1 id="chapter-4-failure-engineering">Chapter 4 · Failure
+engineering</h1>
+<p><strong>10. Spend the deadline.</strong> Change the first attempt cap
+and retry delay in a copy of the simulation. Predict the last possible
+successful second attempt. Test one millisecond on either side and
+record the observed result.</p>
+<p><strong>11. Recover an uncertain write.</strong> Draw a timeline for
+a fictional bookmark that commits before its acknowledgement is lost.
+Define the idempotency identity and the behaviour for identical retries
+and changed arguments. Use only an isolated local store.</p>
+<p><strong>12. Write an incident review.</strong> Simulate a pool shared
+by imports and interactive reads using a few synthetic events. Explain
+the user impact, first broken contract and contributing conditions. Give
+two owners a measurable repair and a follow-up date.</p>
+<p><strong>Evidence to keep.</strong> Save an incident note and a
+regression that distinguishes unavailable retrieval from an honest empty
+result.</p>
+<h1 id="chapter-5-the-threat-model">Chapter 5 · The threat model</h1>
+<p><strong>13. Follow one private annotation.</strong> List all stores
+and processes that receive it or a derived value. Include the displayed
+citation, any waiting audio, trace, cache and feedback record. Mark
+which component establishes the reader’s identity.</p>
+<p><strong>14. Build a register.</strong> Use the ten risk names from
+the chapter. For each, name a plausible consequence, existing control,
+evidence and remaining uncertainty. Where an operation is absent, record
+how you verified that absence.</p>
+<p><strong>15. Review a proposed feature.</strong> A product request
+adds a button to share a public source. Describe what new data would
+cross a boundary. Decide which component may choose a destination.
+Explain how your design preserves a private reading path.</p>
+<p><strong>Evidence to keep.</strong> Save the register and a short
+decision about the highest-priority risk. Use only invented
+identifiers.</p>
+<h1 id="chapter-6-defences">Chapter 6 · Defences</h1>
+<p><strong>16. Prove least privilege.</strong> Write a permission matrix
+for the reader, importer, feedback writer and reviewer. Describe one
+permitted operation and one denied operation per role. Check your own
+local test fixtures for both results.</p>
+<p><strong>17. Inspect a quote.</strong> Use a short synthetic title
+containing mathematical symbols. Compare what should appear in a plain
+text viewer and an HTML text context. Verify the effect of a missing
+key, an unexpected field and an oversized excerpt.</p>
+<p><strong>18. Verify all destinations.</strong> Give two synthetic
+readers distinct harmless markers. Inspect permitted model inputs, local
+responses, source cards and in-memory event records. Repeat with a warm
+cache and after a simulated permission change. Record any destination
+you cannot observe.</p>
+<p><strong>Evidence to keep.</strong> Save a report with permitted
+reads, rejected proposals, actual effects and missing observations. No
+real private data or external destinations belong in these checks.</p>
+<h1 id="chapter-7-cost-engineering">Chapter 7 · Cost engineering</h1>
+<p><strong>19. Complete the ledger.</strong> Fill the empty columns in
+the CSV for four policies. Give each policy enough initial capacity for
+a fair comparison. Repeat under a 900-unit cap and distinguish completed
+work from demand that was refused.</p>
+<p><strong>20. Compete for the last allowance.</strong> Start two
+fictional 900-unit reservations with 1,200 units available. Describe the
+required atomic decision. Test settlement, a repeated settlement message
+and an uncertain result after cancellation.</p>
+<p><strong>21. Check semantic reuse.</strong> Create six similar
+question pairs. Vary the subject, time, revision, access and
+conversation context. Decide which pairs may safely share an answer.
+Record accepted matches and incorrect reuses separately.</p>
+<p><strong>Evidence to keep.</strong> Save the completed ledger, a named
+baseline, a comparison of supported outcomes and one example where a
+cheaper route fails a quality rule.</p>
+<h1 id="chapter-8-the-data-flywheel">Chapter 8 · The data flywheel</h1>
+<p><strong>22. Reconcile intake.</strong> Create five synthetic negative
+ratings including one repeated delivery and one withheld topic. Count
+delivery attempts, unique events and pending candidates. Explain what
+changes if the reader later withdraws optional material.</p>
+<p><strong>23. Review a report.</strong> Choose an invented failure from
+Project A. Write a minimal reproduction with a source revision and a
+reviewed expected outcome. Reproduce it on the baseline. Add a nearby
+case that prevents a memorized answer from passing.</p>
+<p><strong>24. Make the release decision.</strong> Run both adapters on
+a fixed core and a separate set of recently reviewed examples. Show the
+paired transitions. Record any change in cost per supported answer and
+any newly broken mandatory case. Write your release or rollback
+decision.</p>
+<p><strong>Evidence to keep.</strong> Save a disposition for each
+candidate, the synthetic regression, the two reports and your reasoned
+decision.</p>
+<h1 id="shelf-v6-gate-c-record">Shelf v6 · Gate C record</h1>
+<p>Copy this section into your own project log. Complete it only with
+observations from your own service. The companion’s local tests are
+practice evidence.</p>
+<ul>
+<li>Shelf commit, collection revision, scorer version and model
+identity</li>
+<li>Successful GitHub Actions run for that commit</li>
+<li>Failing run for a deliberately introduced regression and evidence of
+the required check</li>
+<li>One trace showing the first failed operation and its reader-facing
+outcome</li>
+<li>Defensive case totals, permitted controls, observed effects and
+remaining uncertainties</li>
+<li>Cost per question with complete and incomplete usage counts</li>
+<li>One submitted negative event linked to a review and synthetic
+regression</li>
+<li>Baseline failure and repaired result on the same case</li>
+<li>Any unresolved issue, owner, next review and rollback condition</li>
+</ul>
+<p>The series gate requires your own successful CI evaluation and a
+working feedback-to-evaluation loop. Keep the supporting evidence with
+your v6 release before moving to Part 9.</p>
+</body>
+</html>

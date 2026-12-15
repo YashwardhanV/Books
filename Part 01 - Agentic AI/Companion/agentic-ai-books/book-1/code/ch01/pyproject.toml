@@ -1,0 +1,23 @@
+[project]
+name = "chapter-one"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest==8.4.2",
+  "ruff==0.13.2",
+  "mypy==1.18.2",
+]
+
+[tool.ruff]
+line-length = 70
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

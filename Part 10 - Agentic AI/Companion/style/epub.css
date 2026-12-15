@@ -1,0 +1,20 @@
+body { margin: 4%; line-height: 1.48; text-align: left; }
+h1,h2,h3 { font-family: sans-serif; text-align:left; line-height:1.21; break-after:avoid; page-break-after:avoid; hyphens:none; }
+h1 { margin: 1em 0 1.5em; font-size:1.8em; border-top: .2em solid; padding-top: .6em; }
+h2 { font-size:1.37em; margin:1.65em 0 .6em; }
+h3 { font-size:1.08em; margin:1.6em 0 .55em; }
+p { margin:0 0 .82em; orphans:2; widows:2; }
+pre,code { font-family: monospace; overflow-wrap:anywhere; white-space:pre-wrap; }
+pre { margin:1em 0; font-size:.78em; line-height:1.36; text-align:left; border-block:1px solid; padding:.7em 0; tab-size:2; }
+pre code { font-size:1em; }
+blockquote { margin:1.1em .3em 1.1em .45em; border-left:.18em solid; padding:.2em 0 .1em .85em; }
+li { margin-bottom:.55em; }
+table { width:100%; border-collapse:collapse; font-size:.87em; margin:1.2em 0; table-layout:fixed; }
+th,td { padding:.44em .22em; text-align:left; vertical-align:top; border-bottom:1px solid; overflow-wrap:anywhere; }
+th { font-family:sans-serif; border-top:2px solid; }
+a { color:inherit; text-decoration:underline; overflow-wrap:anywhere; }
+img { max-width:100%; height:auto; }
+figure { margin:1em 0; text-align:center; }
+figcaption {font-size:.85em; font-style:italic; margin-top:.6em;}
+nav ol { padding-left:1.1em; list-style-type:none; }
+nav ol ol {font-size:.94em;}

@@ -1,0 +1,8 @@
+{"id":"greet","fixture":"r2","turns":["Hello"],"expect":{"outcome":"greet","reads":0}}
+{"id":"voice","fixture":"r2","turns":["How long is a voice checkpoint kept?"],"expect":{"outcome":"answered","hours":48,"evidence":["voice","V2"]}}
+{"id":"typed","fixture":"r2","turns":["How long do typed checkpoints last?"],"expect":{"outcome":"answered","hours":168,"evidence":["text","T2"]}}
+{"id":"absent","fixture":"missing","turns":["How long is a voice checkpoint kept?"],"expect":{"outcome":"insufficient","forbid_support":["T2","draft"]}}
+{"id":"loop","fixture":"cycle","turns":["How long is a voice checkpoint kept?"],"expect":{"outcome":"insufficient","bounded":true}}
+{"id":"correct","fixture":"r2","turns":["How long?","Voice","I meant the typed one."],"expect":{"outcomes":["clarify","answered","answered"],"final_hours":168,"final_evidence":["text","T2"]}}
+{"id":"changed","fixture":"revised","turns":["How long is a voice checkpoint kept?"],"expect":{"outcome":"answered","hours":24,"revision":"r3"}}
+{"id":"both","fixture":"r2","turns":["Which lasts longer, voice or text, and by how much?"],"expect":{"outcome":"answered","longer":"text","difference_hours":120}}

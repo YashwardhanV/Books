@@ -1,0 +1,8 @@
+question,attempt,status,input_tokens,cached_tokens,output_tokens,first_ms,total_ms
+Q1,1,success,1600,800,200,620,4850
+Q2,1,timeout,,,,,2000
+Q2,2,success,970,0,125,520,3050
+Q3,1,cancelled,,,,401,975
+Q4,1,invalid,1200,0,190,640,3920
+Q4,2,success,1800,0,120,720,3410
+Q5,1,success,1500,400,220,540,4100

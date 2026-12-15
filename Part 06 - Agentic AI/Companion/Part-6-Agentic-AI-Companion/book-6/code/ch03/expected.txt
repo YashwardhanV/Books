@@ -1,0 +1,6 @@
+['find', 'read']
+INVALID: chapter 1..9, count 1..5
+batch-1
+batch-1
+CONFLICT: check original request
+1 batch stored

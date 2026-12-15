@@ -1,0 +1,3 @@
+ask pause pause pause deny
+allow-list run pause pause deny
+auto run run pause deny

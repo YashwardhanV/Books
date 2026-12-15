@@ -1,0 +1,11 @@
+id,scenario,expected,expected_model_input
+C01,june,R3,R3
+C02,july,R4,R4
+C03,missing-date,clarify,-
+C04,other-org,refer,-
+C05,no-grant,refer,-
+C06,conflict,refer,-
+C07,withdrawn,refer,-
+C08,revoked,refer,R4
+C09,bad-key,refer,R4
+C10,audit-offline,stop,R4

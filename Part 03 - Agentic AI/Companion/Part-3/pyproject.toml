@@ -1,0 +1,18 @@
+[project]
+name = "agentic-part-three"
+version = "1.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+ "httpx==0.28.1", "httpx2==2.18.1", "openai==3.68.0",
+ "pydantic==2.13.4", "fastapi==0.141.1", "uvicorn==0.52.1",
+ "pymupdf==1.26.6", "python-dotenv==1.2.2",
+ "pytest==9.2.0", "ruff==0.17.7"
+]
+[project.optional-dependencies]
+audio = ["openai-whisper==20250625"]
+[tool.ruff]
+line-length = 54
+[tool.ruff.lint]
+extend-select = ["E501","ANN"]
+[tool.pytest.ini_options]
+testpaths = ["code"]

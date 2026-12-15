@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    environment:
+      LAB_RELEASE: rehearsal
+    depends_on:
+      db:
+        condition: service_healthy
+      model:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as u; u.urlopen('http://localhost:8000/live', timeout=2)
+      interval: 15s
+      timeout: 4s
+      retries: 4
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - records:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  model:
+    image: ollama/ollama:latest
+    volumes:
+      - weights:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+secrets:
+  db_password:
+    file: ./db_password.txt
+volumes:
+  records: {}
+  weights: {}

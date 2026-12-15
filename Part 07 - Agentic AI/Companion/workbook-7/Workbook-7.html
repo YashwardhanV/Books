@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Workbook 7 · Agents in the Real World</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body { margin: 0 4%; font-family:serif; line-height:1.48; widows:2; orphans:2; }
+  p { margin:0 0 .82em; text-align:left; }
+  h1,h2,h3, .title,.subtitle { font-family:sans-serif; line-height:1.19; text-align:left; hyphens:none; page-break-after:avoid; }
+  h1 { margin:1.4em 0 1.3em; font-size:1.85em; padding-top:.65em; border-top:.18em solid; }
+  h2 { margin:1.7em 0 .66em; font-size:1.35em; }
+  h3 { margin:1.45em 0 .58em; font-size:1.06em; }
+  .title { font-size:2em; margin:2em 0 .5em; }
+  .subtitle { margin-top:.4em; font-size:1.35em; }
+  blockquote { border-left:.18em solid; padding:.2em 0 .1em .82em; margin:.8em .3em; font-size:.96em; }
+  blockquote p { margin:.15em 0; }
+  code,pre { font-family:monospace; white-space:pre-wrap; overflow-wrap:anywhere; word-wrap:break-word; hyphens:none; }
+  code { font-size:.89em; }
+  pre { margin:.75em 0 1.05em; padding:.5em 0; border-top:1px solid; border-bottom:1px solid; line-height:1.38; text-align:left; font-size:.8em; }
+  pre code { font-size:1em; }
+  table { margin:1em 0; border-collapse:collapse; width:100%; font-size:.9em; }
+  td,th { text-align:left; vertical-align:top; padding:.3em .28em; border-bottom:1px solid; overflow-wrap:anywhere; }
+  th { font-family:sans-serif; }
+  li { margin-bottom:.43em; }
+  ul,ol { padding-left:1.35em; }
+  nav ol { list-style:none; }
+  nav > ol { padding:0; }
+  nav > ol > li { margin:1.25em 0 .65em; font-family:sans-serif; font-weight:bold; }
+  nav li ol { font-family:serif; font-weight:normal; font-size:.94em; margin-top:.5em; }
+  a { color:inherit; text-decoration:underline; }
+  nav a { text-decoration:none; }
+
+  :root{color-scheme:light dark}body{max-width:44em;margin:2.5em auto;padding:0 1em 3em;font-size:1.08rem}h2{border-top:1px solid;padding-top:1em;}h3{margin-top:1.7em;}
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#workbook-7-agents-in-the-real-world"
+id="toc-workbook-7-agents-in-the-real-world">Workbook 7 · Agents in the
+Real World</a>
+<ul>
+<li><a href="#chapter-1-mcp-fundamentals"
+id="toc-chapter-1-mcp-fundamentals">Chapter 1 · MCP
+fundamentals</a></li>
+<li><a href="#chapter-2-build-an-mcp-server-and-client"
+id="toc-chapter-2-build-an-mcp-server-and-client">Chapter 2 · Build an
+MCP server and client</a></li>
+<li><a href="#chapter-3-advanced-mcp-and-other-protocols"
+id="toc-chapter-3-advanced-mcp-and-other-protocols">Chapter 3 · Advanced
+MCP and other protocols</a></li>
+<li><a href="#chapter-4-code-execution-agents"
+id="toc-chapter-4-code-execution-agents">Chapter 4 · Code-execution
+agents</a></li>
+<li><a href="#chapter-5-browser-and-computer-use-agents"
+id="toc-chapter-5-browser-and-computer-use-agents">Chapter 5 · Browser
+and computer-use agents</a></li>
+<li><a href="#chapter-6-coding-agents"
+id="toc-chapter-6-coding-agents">Chapter 6 · Coding agents</a></li>
+<li><a href="#chapter-7-long-running-agents"
+id="toc-chapter-7-long-running-agents">Chapter 7 · Long-running
+agents</a></li>
+<li><a href="#chapter-8-voice-agents"
+id="toc-chapter-8-voice-agents">Chapter 8 · Voice agents</a></li>
+<li><a href="#project-a-a-catalogue-that-can-prove-its-citations"
+id="toc-project-a-a-catalogue-that-can-prove-its-citations">Project A ·
+A catalogue that can prove its citations</a></li>
+<li><a href="#project-b-a-study-session-that-survives-an-interruption"
+id="toc-project-b-a-study-session-that-survives-an-interruption">Project
+B · A study session that survives an interruption</a></li>
+<li><a href="#shelf-v5-personal-build-review"
+id="toc-shelf-v5-personal-build-review">Shelf v5 · Personal build
+review</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="workbook-7-agents-in-the-real-world">Workbook 7 · Agents in the
+Real World</h1>
+<p><strong>Part 7 : Agentic AI</strong><br />
+24 exercises · Two integration projects · Shelf v5 review</p>
+<p>Use a separate copy of each chapter folder. Keep your starting
+example runnable. Open the project README for setup. Use public or
+invented material throughout. All solutions and your own Shelf
+integration are yours to write.</p>
+<p>For each exercise, record your prediction before running anything.
+Save the result, the smallest explanation that fits the evidence and one
+remaining uncertainty. A correct refusal or a well-explained failure can
+be the best outcome.</p>
+<h2 id="chapter-1-mcp-fundamentals">Chapter 1 · MCP fundamentals</h2>
+<h3 id="the-silent-connection">1.1 · The silent connection</h3>
+<p>A client sends initialization at 40 ms. The response arrives at 170
+ms. The server advertises resources only. The user asks for a search
+tool at 175 ms. The initialized notification leaves at 190 ms.</p>
+<p>Draw the trace. Give the correct discovery decision at 175 ms and
+again at 195 ms. Extend the handshake fixture with both
+observations.</p>
+<p><strong>Pass when</strong> your test can distinguish waiting for
+readiness from a feature that the server never offered.</p>
+<h3 id="crossed-replies">1.2 · Crossed replies</h3>
+<p>Add two connections named A and B. Each issues a request with ID 10.
+B replies first. A receives a duplicate response. A third request times
+out before its reply arrives.</p>
+<p><strong>Deliver</strong> a log with the connection, ID, owner and
+disposition. No reply may complete a different owner's request. Check
+that the map releases expired requests.</p>
+<h3 id="pick-the-appropriate-primitive">1.3 · Pick the appropriate
+primitive</h3>
+<p>A study app must list available editions, let the reader open an
+exact paragraph and offer a teacher's explanation template. Assign an
+MCP primitive to each. Explain one reasonable alternative for edition
+discovery. Describe the extra work when 400 editions require
+pagination.</p>
+<p><strong>Pass when</strong> the user can open a paragraph without
+paying for another generation and every discovery page is bounded.</p>
+<h2 id="chapter-2-build-an-mcp-server-and-client">Chapter 2 · Build an
+MCP server and client</h2>
+<h3 id="two-public-notes">2.1 · Two public notes</h3>
+<p>Copy the catalogue and add a second invented resource about queues.
+Preserve the original one. Define how search handles a query that
+matches both. Run your client from a directory other than the server
+directory.</p>
+<p><strong>Evidence</strong> must include two successful lookups, a
+miss, whitespace, an overlong phrase and the URI opened for each
+successful result.</p>
+<h3 id="a-quotation-that-stopped-matching">2.2 · A quotation that
+stopped matching</h3>
+<p>Change one word in the resource after taking a search result. Run the
+verifier. Then introduce separate edition identifiers and demonstrate
+what happens to a citation for the older edition.</p>
+<p><strong>Pass when</strong> a mismatch never appears as a verified
+quotation. Explain whether old evidence remains readable under your
+chosen retention policy.</p>
+<h3 id="two-consumers-of-the-same-contract">2.3 · Two consumers of the
+same contract</h3>
+<p>Use the example client and another compatible host with the public
+fixture. If you work entirely offline, write a second small client that
+independently retrieves the resource and prompt. Compare the host's
+supported features with the server's advertised features.</p>
+<p><strong>Deliver</strong> a matrix for initialization, tools,
+resources, prompts and citation display. Mark any unsupported interface
+or unperformed check explicitly.</p>
+<h2 id="chapter-3-advanced-mcp-and-other-protocols">Chapter 3 · Advanced
+MCP and other protocols</h2>
+<h3 id="an-approval-expires">3.1 · An approval expires</h3>
+<p>Extend the review record to include a collection, a user and an
+expiration time. Keep a deterministic clock in tests. Change the
+collection after the approval and replay the request at the exact
+expiry.</p>
+<p><strong>Pass when</strong> only the unchanged, unexpired request can
+proceed. Record how a cancelled clarification differs from an expired
+permission.</p>
+<h3 id="nested-inference">3.2 · Nested inference</h3>
+<p>A top-level task permits 3,000 generated tokens. It has used 720. A
+server requests two summaries of up to 1,000 tokens each. Reserve 500
+for the final answer. Decide which work can proceed and what a fallback
+would say. Repeat after one summary consumes fewer tokens than
+reserved.</p>
+<p><strong>Deliver</strong> a ledger that never spends the same
+allowance twice. Include a callback that arrives after cancellation.</p>
+<h3 id="an-integration-proposal">3.3 · An integration proposal</h3>
+<p>Design a public citation comparison procedure using a skill folder, a
+catalogue tool and an optional remote specialist. Explain what data
+reaches each party. Sketch a legitimate remote authorization flow using
+synthetic names and no tokens.</p>
+<p><strong>Pass when</strong> the plan distinguishes procedure, data
+access and delegated work. Identify where audience, scope and resource
+ownership are enforced.</p>
+<h2 id="chapter-4-code-execution-agents">Chapter 4 · Code-execution
+agents</h2>
+<h3 id="the-denominator">4.1 · The denominator</h3>
+<p>Use the four supplied rows. Add a fifth row with an empty field, then
+a legitimate zero, in separate fixtures. Define totals, per-record
+averages and per-active-session averages. Specify what a missing value
+means.</p>
+<p><strong>Deliver</strong> expected values and a fixture that
+distinguishes sum from maximum. Keep the original row count visible.</p>
+<h3 id="the-proposal-boundary">4.2 · The proposal boundary</h3>
+<p>Use the source preview only. Test the two allowed expressions, an
+unknown column, an extra argument and an unsupported operation. Add
+malformed input and an empty CSV. Capture which stage rejects each
+case.</p>
+<p><strong>Pass when</strong> the rejected cases never reach the runner
+and accepted programs contain only the approved operation and validated
+integers.</p>
+<h3 id="the-runtime-receipt">4.3 · The runtime receipt</h3>
+<p>In a disposable lab environment, inspect the runner's settings and
+verify availability of its isolation controls. Use only the supplied
+integer fixture and a reviewed image. Compare the output with an
+independent calculation. Separately simulate a timeout with a fake
+runtime.</p>
+<p><strong>Deliver</strong> the image identity, requested limits,
+observed result and cleanup evidence. If you have no isolated runtime,
+complete the controller tests and mark the live run pending.</p>
+<h2 id="chapter-5-browser-and-computer-use-agents">Chapter 5 · Browser
+and computer-use agents</h2>
+<h3 id="a-moving-button">5.1 · A moving button</h3>
+<p>Wrap the form in two new containers and change the styling. Keep the
+visible labels. Then change only the button's accessible name. Compare
+which edits break the original locator.</p>
+<p><strong>Pass when</strong> you can identify the failing stage from
+the trace and repair the intended name without using screen
+coordinates.</p>
+<h3 id="yesterdays-result">5.2 · Yesterday's result</h3>
+<p>Start the page with the expected book already visible. Change the
+next request to return the wrong book after a delay. Show why a
+text-only check can pass early. Introduce a per-search result
+revision.</p>
+<p><strong>Deliver</strong> a failing test against the old behaviour and
+a passing test that associates the result with the current query.</p>
+<h3 id="five-outcomes">5.3 · Five outcomes</h3>
+<p>Extend the offline fixture to represent an exact match, two editions,
+an explicit miss, service failure and a permission requirement. Keep the
+same user request. Design a different response for each terminal
+state.</p>
+<p><strong>Pass when</strong> a timeout never becomes a claim of absence
+and multiple editions never trigger an arbitrary first choice.</p>
+<h2 id="chapter-6-coding-agents">Chapter 6 · Coding agents</h2>
+<h3 id="find-the-missing-regression">6.1 · Find the missing
+regression</h3>
+<p>The included tests use the title AI and a valid page of one. Add a
+mixed-case title and a larger page. Create two harmless incorrect
+implementations in temporary copies to prove the new cases detect the
+intended defects.</p>
+<p><strong>Deliver</strong> test identities and before-and-after
+outcomes. Preserve the original tests unchanged.</p>
+<h3 id="caller-compatibility">6.2 · Caller compatibility</h3>
+<p>Write a miniature report consumer with three citations and one
+missing location. Compare rejecting the entire export with retaining
+valid citations and marking the missing one. Select a policy and justify
+the choice from the reader's perspective.</p>
+<p><strong>Pass when</strong> the consumer handles the expected
+validation failure and still surfaces unrelated programming errors.</p>
+<h3 id="review-without-running">6.3 · Review without running</h3>
+<p>An imagined formatting patch adds a dependency, copies full question
+text into diagnostics and changes test selection. Write a review
+identifying the new trust boundaries. Separate changes you can accept
+from changes that require evidence or removal.</p>
+<p><strong>Deliver</strong> a concise review with a concrete test
+request for each concern. No external repository is needed.</p>
+<h2 id="chapter-7-long-running-agents">Chapter 7 · Long-running
+agents</h2>
+<h3 id="three-interruption-points">7.1 · Three interruption points</h3>
+<p>Extend the SQLite demonstration to interrupt before a commit,
+immediately after a commit and after the final result. Restart each case
+in a new process with the same persistent test database.</p>
+<p><strong>Pass when</strong> each job produces three ordered rows,
+duplicate attempts remain observable and a second job remains
+independent.</p>
+<h3 id="recover-a-delivery">7.2 · Recover a delivery</h3>
+<p>With a dedicated local Redis instance, capture pending counts before
+delivery, after the simulated interruption and after acknowledgment.
+Extend the lab with one more entry. Verify that the claimant checks the
+job identity of each delivery.</p>
+<p><strong>Deliver</strong> a timeline linking the stream ID, job ID,
+worker and committed result count. Explain why the lab's zero idle
+threshold is inappropriate for live workers.</p>
+<h3 id="lost-confirmation">7.3 · Lost confirmation</h3>
+<p>A remote service may have created a study sheet before a timeout.
+Draw separate recovery decisions for a service with an idempotency key,
+one with an operation-status endpoint and one with neither.</p>
+<p><strong>Pass when</strong> each case explains what the worker knows,
+what remains uncertain and why another write is or is not justified.</p>
+<h2 id="chapter-8-voice-agents">Chapter 8 · Voice agents</h2>
+<h3 id="a-technical-vocabulary-set">8.1 · A technical vocabulary
+set</h3>
+<p>Prepare six short questions featuring MCP, SQL, an edition number, a
+title, a correction and a pause. Use your own speech if audio is
+available. Preserve a reference transcript for each. Compare recognition
+of technical terms with recognition of less important words.</p>
+<p><strong>Deliver</strong> the reference, observed transcript,
+important-entity result and selected source. Mark simulated transcripts
+explicitly.</p>
+<h3 id="a-measured-timeline">8.2 · A measured timeline</h3>
+<p>Record at least ten turns for an initial timing experiment. Include a
+cold launch. Keep first audio and end of playback separate. Identify
+timestamps you cannot directly measure. Avoid treating the short
+experiment as a reliable population percentile.</p>
+<p><strong>Pass when</strong> your timeline accounts for overlapping
+stages without adding their full durations twice. Name one optimization
+and the accuracy metric it might affect.</p>
+<h3 id="a-late-answer">8.3 · A late answer</h3>
+<p>Simulate turn 12 receiving a late source card and a late audio chunk
+after turn 13 begins. Then simulate interruption during playback. Test
+cancellation separately from stale-result suppression.</p>
+<p><strong>Deliver</strong> an event log that identifies which chunks
+can reach the player, when the display changes and which action stops
+existing playback.</p>
+<h2 id="project-a-a-catalogue-that-can-prove-its-citations">Project A ·
+A catalogue that can prove its citations</h2>
+<p>Build a standalone catalogue over three public notes in two editions.
+Expose search, resource reading and one prompt. Connect two consumers.
+Give one consumer deliberately limited features. Use the official SDK
+from the locked environment.</p>
+<ol type="1">
+<li>Write the input, output, miss and permission contracts before
+implementation.</li>
+<li>Keep document revision and quote location with each hit.</li>
+<li>Perform a read through a second consumer and compare the exact
+excerpt.</li>
+<li>Demonstrate denied access, a changed tool definition and a stale
+source.</li>
+<li>Save a short trace containing only safe identifiers and
+outcomes.</li>
+</ol>
+<p><strong>Required evidence</strong> includes a clean start, an
+ordinary lookup, a controlled failure, one rejected definition change
+and the tests that protect these cases. Explain any limitations imposed
+by the second consumer.</p>
+<h2 id="project-b-a-study-session-that-survives-an-interruption">Project
+B · A study session that survives an interruption</h2>
+<p>Combine a durable three-note job with a spoken status request. The
+job creates outputs independently of the voice session. Closing the
+voice session must leave the job under a defined policy.</p>
+<ol type="1">
+<li>Give the job a stable identity, an immutable input list and a shared
+budget.</li>
+<li>Stop a worker after one commit and finish with a replacement.</li>
+<li>Query progress through text and voice. Compare both answers with
+committed rows.</li>
+<li>Interrupt the spoken answer and request a different note.</li>
+<li>Verify that the new source and speech belong to the same active
+turn.</li>
+</ol>
+<p><strong>Required evidence</strong> includes before-and-after
+persisted rows, a redelivery trace, a timing timeline and a cancellation
+test. Separate the properties of your simulated tests from the live
+checks you completed.</p>
+<h2 id="shelf-v5-personal-build-review">Shelf v5 · Personal build
+review</h2>
+<p>Use your own v4 codebase for this milestone. Keep the workbook
+projects and private Shelf data separate. Record an actual observation
+alongside each claim.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Claim</th>
+<th style="text-align: left;">Evidence to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A client can discover Shelf</td>
+<td style="text-align: left;">Negotiated revision and capabilities</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A second client can read a cited note</td>
+<td style="text-align: left;">Matching URI, edition and text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Private material stays scoped</td>
+<td style="text-align: left;">Denied read without a leaked excerpt</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A spoken question reaches Shelf</td>
+<td style="text-align: left;">Confirmed transcript and source</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">An interruption drops old answers</td>
+<td style="text-align: left;">Ordered turn and playback events</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A worker can resume</td>
+<td style="text-align: left;">Durable output before and after
+restart</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Limits survive retries</td>
+<td style="text-align: left;">Attempt and remaining budget records</td>
+</tr>
+</tbody>
+</table>
+<p>Finish with a short demonstration of a successful answer, a refusal,
+an interruption and recovery. Keep any unverified environment-dependent
+check open. Part 8 will use these observations to build stronger
+production evaluations.</p>
+</body>
+</html>

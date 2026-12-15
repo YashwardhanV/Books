@@ -1,0 +1,51 @@
+id,slice,question,action,chapters,review_note,edition,required_passage_groups,reviewed
+P4-01,direct,What does a transcript preserve?,answer,1,Events from the conversation.,,,no
+P4-02,direct,What capacity must be protected before selecting earlier turns?,answer,1,Room for the model's output.,,,no
+P4-03,direct,Why can a bi-encoder reuse document vectors?,answer,2,It encodes documents separately from queries.,,,no
+P4-04,direct,Which normalisation lets the dot product equal cosine similarity?,answer,2,Scale nonzero vectors to unit length.,,,no
+P4-05,direct,What population defines the reference neighbours for one reader?,answer,3,Only the authorised subset.,,,no
+P4-06,direct,What three factors does BM25 balance?,answer,4,"Rarity, frequency with saturation and document length.",,,no
+P4-07,direct,What information does reciprocal rank fusion lose?,answer,4,The sizes of the raw score gaps.,,,no
+P4-08,direct,What should guide splitting before any chunks exist?,answer,5,How a reader can locate the cited evidence.,,,no
+P4-09,direct,What should accompany each factual claim?,answer,6,An authorised source span supporting that claim.,,,no
+P4-10,direct,What can a hypothetical passage legitimately guide?,answer,7,Search for real evidence.,,,no
+P4-11,paraphrase,Why might a chatbot forget a detail that is still in the saved conversation?,answer,1,The prompt only contains selected events.,,,no
+P4-12,paraphrase,"How can old messages get summarised twice, and what tracks progress?",answer,1,Repeated processing without a cursor. Record the boundary already covered.,,,no
+P4-13,paraphrase,My two encoders both output 384 numbers. Why could mixing their vectors fail?,answer,2,Equal width does not ensure a shared coordinate system.,,,no
+P4-14,paraphrase,How would I tell whether queries like mixed Hindi and English work well?,answer,2,Evaluate a labelled code-switching slice separately.,,,no
+P4-15,paraphrase,Why might a restrictive filter leave fewer neighbours than requested?,answer,3,Approximate search can inspect too few eligible candidates.,,,no
+P4-16,paraphrase,How can two search lists be merged without trusting their incompatible score scales?,answer,4,Combine rank positions with reciprocal rank fusion.,,,no
+P4-17,paraphrase,Why can an expensive second reader never rescue a paragraph that failed the shortlist?,answer,4,A reranker only sees candidates it receives.,,,no
+P4-18,paraphrase,Two pages repeat a paragraph. How could I save computation without breaking either link?,answer,5,Reuse computation while retaining both locations.,,,no
+P4-19,paraphrase,What controlled replay helps explain why an answer with bad context went wrong?,answer,6,Run generation with reviewed evidence.,,,no
+P4-20,paraphrase,How do I get the surrounding explanation when a tiny matched excerpt is incomplete?,answer,7,Expand the matched child to its permitted parent.,,,no
+P4-21,multiple,"Can an older assistant turn be trusted as a citation, and what must replace it?",answer,1+6,Memory can guide the request. A claim still needs an authorised source span.,,,no
+P4-22,multiple,How can I separate a representation problem from an approximate index miss?,answer,2+3,"Compare exact and approximate ranks, then assess human relevance independently.",,,no
+P4-23,multiple,"What must lexical and vector search share before rank fusion, and why?",answer,3+4,Both need the same authorised scope so inaccessible items cannot enter the pool.,,,no
+P4-24,multiple,Why preserve a rare heading when preparing a search passage and retain the original location?,answer,4+5,A heading aids lexical matching. The original location allows a verifiable citation.,,,no
+P4-25,multiple,How can a quote remain correct while its link becomes unusable after a new edition?,answer,5+6,Text can survive while identifiers change. Resolve the link against the cited revision.,,,no
+P4-26,multiple,"Can a generated hypothetical answer be displayed as evidence, and what should be displayed instead?",answer,6+7,Use it for search only. Cite authorised source material that supports the claim.,,,no
+P4-27,multiple,"When a follow-up asks for the total minutes for that book, what two operations are needed?",answer,7+8,Resolve the reference and aggregate the full eligible population.,,,no
+P4-28,multiple,How does a follow-up rewrite use history without changing the task?,answer,1+7,Resolve references using relevant turns and preserve the user's original constraints.,,,no
+P4-29,multiple,What must remain attached to an extracted number before a report can sum it?,answer,5+8,"Retain source context, row identity, units and applicable filters.",,,no
+P4-30,multiple,How should a response support a policy description and a computed total together?,answer,6+8,"Cite the policy passage and separately identify the computation, filters and coverage.",,,no
+P4-31,exact,Which index in the book uses graph routes between neighbours?,answer,3,HNSW.,,,no
+P4-32,exact,Which alternative searches selected groups of vectors?,answer,3,IVFFlat.,,,no
+P4-33,exact,Which named lexical method in Chapter 4 models term saturation?,answer,4,BM25.,,,no
+P4-34,exact,What is HyDE used for in the retrieval chapter?,answer,7,Embed a hypothetical document to retrieve actual material.,,,no
+P4-35,exact,Which two metric values does the sample Plan allow?,answer,8,minutes and sessions.,,,no
+P4-36,exact,Which two book values are allowed by the structured plan?,answer,8,Atlas and Relay.,,,no
+P4-37,exact,What is the total Atlas time for 1–7 December 2026 inclusive in the example?,answer,8,60 minutes.,,,no
+P4-38,exact,Which two session durations contribute to that Atlas total?,answer,8,25 and 35 minutes.,,,no
+P4-39,distinction,Can a summary replace a transcript for reconstructing the exact messages?,answer,1,No. It is a lossy derived representation.,,,no
+P4-40,distinction,Does a high similarity value establish that a passage answers the question?,answer,2,No. Similarity is a candidate signal.,,,no
+P4-41,distinction,Does matching an exact nearest-neighbour reference prove human relevance?,answer,3,No. Index agreement and task relevance are separate.,,,no
+P4-42,distinction,Does a successful PostgreSQL text match by itself determine the final relevance order?,answer,4,No. Matching and ranking are distinct.,,,no
+P4-43,distinction,Is an exact quotation enough to establish support for the conclusion?,answer,6,No. Meaning and conditions still require checking.,,,no
+P4-44,distinction,Does a nearest passage containing 35 minutes settle the week's total?,answer,8,No. Aggregate all eligible rows.,,,no
+P4-45,absent,What was the actual purchase price of the physical Atlas copy in the example?,unknown,-,"The sample records study time, with no purchase receipt.",,,no
+P4-46,absent,Which seat number did the Atlas reader occupy on 7 December?,unknown,-,The example supplies no seating record.,,,no
+P4-47,absent,What was the serial number of the machine used by the fictional Atlas reader?,unknown,-,There is no device inventory for that reader.,,,no
+P4-48,absent,Which exact font did the Atlas reader choose on their own e-reader?,unknown,-,The example provides no personal font setting.,,,no
+P4-49,absent,Which bus route did the reader take home after the 25-minute session?,unknown,-,No journey is documented.,,,no
+P4-50,absent,What was the battery percentage of the reader's device after the 35-minute session?,unknown,-,No battery measurement is supplied.,,,no

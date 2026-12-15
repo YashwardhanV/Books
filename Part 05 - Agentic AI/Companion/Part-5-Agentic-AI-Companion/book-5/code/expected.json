@@ -1,0 +1,19 @@
+{
+  "ch01/contract.py": "{\"state\":\"answer\",\"text\":\"14 days.\",\"refs\":[\"a2\"]}",
+  "ch01/test_golden.py": "2 cases passed",
+  "ch02/metrics.py": "accuracy 0.800\nprecision 0.889\nrecall 0.842\nF1 0.865\n95% 0.670 to 0.888",
+  "ch02/paired.py": "5 wins, 2 losses, change +6.0%\ntwo-sided p 0.4531\nrun mean 0.84, sd 0.02",
+  "ch03/calibrate.py": "P [10, 1, 1]\nF [2, 5, 1]\ncoverage 18/20\nagreement 15/18\nunsafe passes 2/8",
+  "ch03/judge.py": "pass\nreview",
+  "ch04/claims.py": "faithful 2 / 3\nrelevant 2 / 3\ncorrect links 1 / 2\ncovered 1 / 3",
+  "ch04/ranks.py": "0.500\n0.500",
+  "ch05/auth.py": "reader\nreader",
+  "ch05/events.py": "401 0\n200 4\n429 0\n['closed']",
+  "ch06/consume.py": "('14 days.', ['a2'], 'complete')\n('14 days.', [], 'interrupted')",
+  "ch06/votes.py": "[('reader', 't7', 0)]",
+  "ch07/health.py": "{'alive': True}\n{\"event\": \"readiness\", \"release\": \"dev\", \"status\": 503}\n{\"event\": \"readiness\", \"release\": \"dev\", \"status\": 200}",
+  "ch08/cost.py": "1000 hosted 1.20 local 12.20\n10000 hosted 12.00 local 14.00\n50000 hosted 60.00 local 22.00",
+  "ch08/smoke.py": "wrong release\nbasic probes passed",
+  "ch09/release.py": "43/50 hold\n43/50 eligible for manual checks",
+  "ch09/trace.py": "956c15db52ad\nlocated\nstale"
+}

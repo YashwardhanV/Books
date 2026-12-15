@@ -1,0 +1,1 @@
+run_id,case_id,repeat,attempt_id,session_fixture,predicted_action,retrieved_ids,packed_ids,emitted_refs,terminal_state,first_text_ms,completion_ms,action_correct,claims_supported,claims_total,correct_links,total_links,claims_with_correct_link,complete_success,primary_failure,review_state,private_evidence_ref

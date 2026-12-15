@@ -1,0 +1,32 @@
+body {margin: 0 4%; line-height:1.49; text-align:left; widows:2; orphans:2}
+p {margin:.52em 0 0; text-indent:0}
+h1,h2,h3,h4,nav,caption,.kicker,.label,figcaption {font-family:sans-serif; text-align:left; hyphens:none; -webkit-hyphens:none; break-after:avoid; page-break-after:avoid}
+h1 {font-size:1.86em; font-weight:bold; letter-spacing:-.034em; line-height:1.11; margin:.25em 0 .92em}
+h2 {font-size:1.27em;line-height:1.19;margin:1.55em 0 .55em;border-top:.075em solid currentColor;padding-top:.5em}
+h3 {font-size:1.07em; line-height:1.26; margin:1.4em 0 .45em}
+.kicker,.label {font-weight:bold;letter-spacing:.1em;text-transform:uppercase;font-size:.74em;line-height:1.35;margin:1.7em 0 .7em}
+.kicker{padding-bottom:.5em;border-bottom:.33em solid currentColor;margin:.9em 0 1em;width:fit-content}
+blockquote {border-left:.2em solid currentColor; margin:.8em 0;padding:.05em .25em .26em .93em;font-size:.96em}
+blockquote p {margin-top:.15em}
+code {font-family:monospace;font-size:.86em;overflow-wrap:anywhere;word-wrap:break-word;hyphens:none}
+pre {font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-height:1.38;font-size:.77em;margin:.65em 0 1.2em;text-align:left;tab-size:4;hyphens:none;page-break-inside:auto}
+pre code {white-space:pre-wrap;overflow-wrap:anywhere;font-size:1em}
+pre.output {border-left:.16em solid currentColor;padding-left:.7em}
+ul,ol {padding-left:1.23em}
+li {margin:.45em 0}
+ul li p {margin:0}
+nav a {text-decoration:none;color:inherit}
+nav ol {list-style:none;padding-left:0}
+nav li ol {padding-left:1.25em;font-size:.89em}
+nav>ol>li>a {font-weight:bold}
+a {color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+table {margin:1.25em 0;width:100%;border-collapse:collapse;font: .87em/1.32 sans-serif;page-break-inside:avoid}
+th,td {vertical-align:top;padding:.48em .26em;overflow-wrap:break-word;border-bottom:.06em solid currentColor}
+th {border-top:.13em solid currentColor}
+figure {margin:1em 0;text-align:center;page-break-inside:avoid}
+figcaption {font-size:.82em;line-height:1.3;margin:.45em 0}
+img {max-width:100%;height:auto}
+.titlepage,section.titlepage{text-align:left}
+.title{margin-top:1.5em}
+.subtitle{font:1.12em/1.5 sans-serif}
+.date{font: .85em sans-serif;margin-top:2em}

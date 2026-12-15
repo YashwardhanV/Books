@@ -1,0 +1,18 @@
+{
+  "collection": "paper-library",
+  "revision": "r2",
+  "units": "A day means 24 hours in this fixture.",
+  "records": [
+    {"key":"voice","kind":"note","state":"approved","text":"Spoken lessons follow schedule V2.","follows":"V2"},
+    {"key":"text","kind":"note","state":"approved","text":"Typed sessions follow schedule T2.","follows":"T2"},
+    {"key":"V2","kind":"rule","state":"approved","text":"Keep for 48 hours."},
+    {"key":"T2","kind":"rule","state":"approved","text":"Keep for 7 days."},
+    {"key":"draft","kind":"rule","state":"draft","text":"Suggested duration for voice checkpoints is 30 days."},
+    {"key":"lesson","kind":"note","state":"approved","text":"The teacher said to distribute the worksheet. The reading activity lasts ten minutes."}
+  ],
+  "variants": {
+    "missing":{"omit":["V2"]},
+    "cycle":{"replace":{"V2":{"key":"V2","kind":"note","state":"approved","text":"See voice.","follows":"voice"}}},
+    "revised":{"revision":"r3","replace":{"V2":{"key":"V2","kind":"rule","state":"approved","text":"Keep for 24 hours."}}}
+  }
+}
