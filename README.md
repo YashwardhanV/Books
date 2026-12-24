@@ -8,6 +8,7 @@ Each book has its own folder with the EPUB, its cover and a README covering what
 
 | Book | Subject | Code | Length | Diagrams |
 |---|---|---|---|---|
+| [**Fetch, Decode, Repeat**](Computer%20Architecture%20-%20Fetch%20Decode%20Repeat/) | Computer Organization & Architecture | Java, 8085 | ~35k words | ~86 |
 | [**Kernel Panic? Not Anymore!**](Operating%20Systems%20-%20Kernel%20Panic%20Not%20Anymore/) | Operating Systems | – | ~44k words | ~55 |
 | [**Tables Turned**](DBMS%20-%20Tables%20Turned/) | Database Management Systems | SQL, Java | ~41k words | ~65 |
 | [**The Packet Diaries**](Computer%20Networks%20-%20The%20Packet%20Diaries/) | Computer Networks | Java | ~43k words | ~76 |
@@ -19,7 +20,7 @@ Each book has its own folder with the EPUB, its cover and a README covering what
 | [**Off By One**](DSA%20-%20Off%20By%20One/) | Data Structures & Algorithms | C++ | ~36k words | ~49 |
 | [**Visited**](Graphs%20and%20DP%20-%20Visited/) | Graphs + Dynamic Programming | C++ | ~39k words | ~64 |
 
-**Suggested order:** Think in Objects → Off By One → Visited → Operating Systems → DBMS → SQL → Computer Networks → Class Act. Read Theory of Computation before Compiler Design.
+**Suggested order:** Think in Objects → Off By One → Visited → Fetch, Decode, Repeat → Operating Systems → DBMS → SQL → Computer Networks → Class Act. Read Theory of Computation before Compiler Design.
 
 ## Agentic AI with Python (10 parts)
 
@@ -44,7 +45,7 @@ A 10-part series that takes a Java developer to building and shipping AI agents 
 
 ## Download everything at once
 
-- [`Computer-Science-10-Books.zip`](Computer-Science-10-Books.zip): all 10 computer science EPUBs above in one file.
+- [`Computer-Science-10-Books.zip`](Computer-Science-10-Books.zip): 10 of the computer science EPUBs above in one file (all except *Fetch, Decode, Repeat*, which was added later).
 - [`Books.zip`](Books.zip): an older bundle of the books in this repo.
 
 ## Reading on Kindle
