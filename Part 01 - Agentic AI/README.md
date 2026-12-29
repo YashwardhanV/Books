@@ -31,14 +31,26 @@ Ten chapters take a Core Java developer from Python's object model to tested API
 
 ## Code and exercises
 
-**Chapter 1 only.** The companion folder is an early Chapter 1 pilot, so it has the code, tests and exercises for that chapter alone. For Chapters 2–10, copy each listing from the chapter into its own folder, as [Before you start](Markdown/00-before-you-start.md) explains.
+**Exercises:** every chapter has six, with no supplied solutions. Try them after you finish the chapter.
 
-- [Workbook](Companion/agentic-ai-books/workbook-1/01-exercises.md) (Chapter 1 exercises)
-- [Companion guide](Companion/agentic-ai-books/README.md) (Chapter 1)
+- [Chapter 1 · The Python mental model](Companion/agentic-ai-books/workbook-1/01-exercises.md)
+- [Chapter 2 · The core language](Companion/agentic-ai-books/workbook-1/02-exercises.md)
+- [Chapter 3 · Objects and types](Companion/agentic-ai-books/workbook-1/03-exercises.md)
+- [Chapter 4 · Idiomatic Python](Companion/agentic-ai-books/workbook-1/04-exercises.md)
+- [Chapter 5 · Pydantic](Companion/agentic-ai-books/workbook-1/05-exercises.md)
+- [Chapter 6 · Concurrency](Companion/agentic-ai-books/workbook-1/06-exercises.md)
+- [Chapter 7 · Testing](Companion/agentic-ai-books/workbook-1/07-exercises.md)
+- [Chapter 8 · Working with data](Companion/agentic-ai-books/workbook-1/08-exercises.md)
+- [Chapter 9 · FastAPI](Companion/agentic-ai-books/workbook-1/09-exercises.md)
+- [Chapter 10 · Databases](Companion/agentic-ai-books/workbook-1/10-exercises.md)
+
+**Code:** the [companion folder](Companion/agentic-ai-books/README.md) is an early Chapter 1 pilot, so it has saved code and tests for that chapter alone. For Chapters 2–10, type each listing into its own folder, as [Before you start](Markdown/00-before-you-start.md) explains.
 
 ## What was tested
 
 - The companion records 14 passing tests for the Chapter 1 pilot.
+- On 29 December 2026, all 46 listings with a printed result in Chapters 2–10 ran on Python 3.12 and matched the book. The main PostgreSQL steps in Chapter 10 ran on PostgreSQL 16, without Docker.
+- The key results behind the Chapter 2–10 exercises were checked by running them.
 - The Chapter 1 Markdown is that pilot edition, so its setup steps differ slightly from the EPUB. The other Markdown files were converted from the finished EPUB.
 
 ## How to read it
